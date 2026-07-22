@@ -1,0 +1,181 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-09-16T12:00:00.000Z",
+  "__export_source": "superapp-backend",
+  "resources": [
+    {
+      "_id": "wrk_superapp",
+      "name": "SuperApp Backend",
+      "_type": "workspace"
+    },
+    {
+      "_id": "fld_auth",
+      "parentId": "wrk_superapp",
+      "name": "Auth",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_products",
+      "parentId": "wrk_superapp",
+      "name": "Products",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_cart",
+      "parentId": "wrk_superapp",
+      "name": "Cart",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_checkout",
+      "parentId": "wrk_superapp",
+      "name": "Checkout & Payments",
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_orders",
+      "parentId": "wrk_superapp",
+      "name": "Orders",
+      "_type": "request_group"
+    },
+
+    {
+      "_id": "req_register",
+      "parentId": "fld_auth",
+      "name": "Register",
+      "method": "POST",
+      "url": "http://localhost:8000/auth/users/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"pass1234\",\n  \"phone\": \"0912345678\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_login",
+      "parentId": "fld_auth",
+      "name": "Login (JWT)",
+      "method": "POST",
+      "url": "http://localhost:8000/auth/jwt/create/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"pass1234\"\n}"
+      },
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_products",
+      "parentId": "fld_products",
+      "name": "List Products",
+      "method": "GET",
+      "url": "http://localhost:8000/api/products/",
+      "_type": "request"
+    },
+    {
+      "_id": "req_add_product",
+      "parentId": "fld_products",
+      "name": "Add Company Product",
+      "method": "POST",
+      "url": "http://localhost:8000/api/products/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"company\": 1,\n  \"global_product\": 1,\n  \"sku\": \"SKU123\",\n  \"price\": \"100.00\",\n  \"active\": true\n}"
+      },
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_get_cart",
+      "parentId": "fld_cart",
+      "name": "View Cart",
+      "method": "GET",
+      "url": "http://localhost:8000/api/cart/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_add_cart_item",
+      "parentId": "fld_cart",
+      "name": "Add Item to Cart",
+      "method": "POST",
+      "url": "http://localhost:8000/api/cart/add_item/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"company_product_id\": 1,\n  \"quantity\": 2\n}"
+      },
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_checkout",
+      "parentId": "fld_checkout",
+      "name": "Checkout",
+      "method": "POST",
+      "url": "http://localhost:8000/api/checkout/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"return_url\": \"http://localhost:5173/success\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_chapa_webhook",
+      "parentId": "fld_checkout",
+      "name": "Chapa Webhook (simulate)",
+      "method": "POST",
+      "url": "http://localhost:8000/api/payments/chapa/webhook/",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"success\",\n  \"tx_ref\": \"TX123\"\n}"
+      },
+      "_type": "request"
+    },
+
+    {
+      "_id": "req_my_orders",
+      "parentId": "fld_orders",
+      "name": "My Orders",
+      "method": "GET",
+      "url": "http://localhost:8000/api/orders/my/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_order_detail",
+      "parentId": "fld_orders",
+      "name": "Order Detail",
+      "method": "GET",
+      "url": "http://localhost:8000/api/orders/1/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_vendor_orders",
+      "parentId": "fld_orders",
+      "name": "Vendor Orders",
+      "method": "GET",
+      "url": "http://localhost:8000/api/orders/vendor-orders/",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{jwt}}" }
+      ],
+      "_type": "request"
+    }
+  ]
+}
